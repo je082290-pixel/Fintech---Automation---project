@@ -1,42 +1,44 @@
-# fintech-automation-project
-
 Descripción
 
-Este proyecto tiene como objetivo automatizar la conexión entre sistemas bancarios, bases de datos y procesos repetitivos en atención al cliente para mejorar la eficiencia y reducir errores.
+Este repositorio contiene un proyecto de automatización fintech que integra sistemas bancarios, bases de datos y procesos repetitivos para mejorar la eficiencia operativa.
 
-Tecnologías
+Características Clave
 
-Python
+API RESTful construida con FastAPI para alta performance y escalabilidad.
+
+Integración con APIs bancarias siguiendo estándares Open Banking.
+
+Automatización de tareas con Celery para procesos asíncronos y programados.
+
+Uso de bases de datos SQL (PostgreSQL/MySQL) con SQLAlchemy para gestión robusta de datos.
+
+Arquitectura modular y escalable para facilitar mantenimiento y expansión.
+
+Tecnologías Utilizadas
+
+Python 3.14
 
 FastAPI
 
-SQLAlchemy
-
-PostgreSQL o MySQL
-
 Celery
 
-APIs bancarias (Open Banking)
+SQLAlchemy
 
-Power Automate / Zapier
+PostgreSQL / MySQL
 
-Estructura del proyecto
+Docker (opcional para despliegue)
+
+Estructura del Proyecto
 
 /app
-
-main.py
-
-endpoints.py
-
-models.py
-
-tasks.py
-
+  main.py
+  endpoints.py
+  models.py
+  tasks.py
 /tests
-
 requirements.txt
 
-Instalación
+Cómo Ejecutar Localmente
 
 Clonar el repositorio
 
@@ -44,26 +46,26 @@ Crear y activar un entorno virtual
 
 Instalar dependencias con pip install -r requirements.txt
 
-Uso
+Ejecutar la API con uvicorn app.main:app --reload
 
-Ejecutar la API con:
+Cómo Contribuir
 
-uvicorn app.main:app --reload
+Abre issues para reportar bugs o sugerir mejoras.
 
-Contribuciones
+Envía pull requests con nuevas funcionalidades o correcciones.
 
-Bienvenidas. Por favor abre un issue o pull request.
+Sigue las buenas prácticas de codificación y documentación.
 
-Licencia
+Por qué este Proyecto es Relevante para Reclutadores Fintech
 
-MIT
+Demuestra habilidades en integración de sistemas bancarios y APIs financieras.
 
-app/main.py
+Muestra experiencia en automatización de procesos críticos para la industria financiera.
 
-from fastapi import FastAPI
+Evidencia conocimiento en tecnologías modernas y escalables usadas en fintech.
 
-app = FastAPI()
+Presenta un proyecto con estructura profesional y documentación clara.
 
-@app.get("/")
-async def root():
-    return {"message": "API de automatización fintech funcionando"}
+Contacto
+
+Para más información, contáctame a través de mi perfil de GitHub o LinkedIn.
