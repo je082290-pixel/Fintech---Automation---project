@@ -1,0 +1,17 @@
+# Entorno virtual (¡Súper importante no subir esto!)
+venv/
+env/
+ENV/
+.venv/
+
+# Archivos temporales de Python
+**/__pycache__/
+*.py[cod]
+*$py.class
+
+# Configuración de VS Code o editores
+.vscode/
+.idea/
+
+# Archivos de variables de entorno (por si usas contraseñas o llaves secretas)
+.env
