@@ -1,60 +1,29 @@
-Descripción
+# 🚀 Fintech Open Banking API & Task Automation
 
-Este repositorio contiene un proyecto de automatización fintech que integra sistemas bancarios, bases de datos y procesos repetitivos para mejorar la eficiencia operativa.
+## 📖 Visión General del Proyecto
+Este proyecto simula el backend de una plataforma Fintech. Integra sistemas bancarios mediante estándares de Open Banking, automatiza la conciliación de transacciones y gestiona los datos de manera robusta. Está diseñado con una arquitectura orientada a microservicios, priorizando la escalabilidad y el procesamiento asíncrono.
 
-Características Clave
+## 🎯 Caso de Uso de Negocio (Business Case)
+En el ecosistema financiero, la velocidad y confiabilidad son críticas. Esta API permite:
+* Consultar saldos y transacciones en tiempo real.
+* Encolar procesos pesados (ej. validación de fraude o reportes masivos) en segundo plano para no bloquear la experiencia del usuario.
+* Garantizar la integridad de los datos financieros utilizando bases de datos relacionales.
 
-API RESTful construida con FastAPI para alta performance y escalabilidad.
+## 🛠️ Tech Stack & Arquitectura
+* **Backend Framework:** FastAPI (Python 3) - *Elegido por su alto rendimiento y validación de datos con Pydantic.*
+* **Procesamiento Asíncrono:** Celery - *Para automatización de tareas y jobs programados.*
+* **Database & ORM:** PostgreSQL / MySQL + SQLAlchemy - *Gestión segura de esquemas relacionales financieros.*
+* **Infraestructura:** Docker (Containerización para despliegues consistentes).
 
-Integración con APIs bancarias siguiendo estándares Open Banking.
-
-Automatización de tareas con Celery para procesos asíncronos y programados.
-
-Uso de bases de datos SQL (PostgreSQL/MySQL) con SQLAlchemy para gestión robusta de datos.
-
-Arquitectura modular y escalable para facilitar mantenimiento y expansión.
-
-Tecnologías Utilizadas
-
-Python 3.14
-
-FastAPI
-
-Celery
-
-SQLAlchemy
-
-PostgreSQL / MySQL
-
-Docker (opcional para despliegue)
-
-Estructura del Proyecto
-
-/app
-  main.py
-  endpoints.py
-  models.py
-  tasks.py
-/tests
+## ⚙️ Estructura del Proyecto
+```bash
+/app 
+  ├── main.py        # Punto de entrada de la aplicación FastAPI
+  ├── endpoints.py   # Rutas y controladores de la API
+  ├── models.py      # Modelos de base de datos SQLAlchemy
+  ├── tasks.py       # Tareas asíncronas de Celery
+/tests               # Pruebas unitarias
 requirements.txt
-
-Cómo Ejecutar Localmente
-
-Clonar el repositorio
-
-Crear y activar un entorno virtual
-
-Instalar dependencias con pip install -r requirements.txt
-
-Ejecutar la API con uvicorn app.main:app --reload
-
-Cómo Contribuir
-
-Abre issues para reportar bugs o sugerir mejoras.
-
-Envía pull requests con nuevas funcionalidades o correcciones.
-
-Sigue las buenas prácticas de codificación y documentación.
 
 Por qué este Proyecto es Relevante para Reclutadores Fintech
 
