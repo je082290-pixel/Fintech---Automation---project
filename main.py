@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from fastapi.responses import FileResponse  # <--- AQUÍ ESTÁ LA NUEVA HERRAMIENTA
 from contextlib import asynccontextmanager
 from apscheduler.schedulers.background import BackgroundScheduler
 import yfinance as yf
@@ -95,9 +96,9 @@ async def lifespan(app: FastAPI):
     yield
     scheduler.shutdown()
 
-app = FastAPI(title="Fintech Quant API", version="1.6", lifespan=lifespan)
+app = FastAPI(title="Fintech Quant API", version="1.7", lifespan=lifespan)
 
-# 5. RUTAS WEB (CON EL ERROR SOLUCIONADO)
+# 5. RUTAS WEB 
 @app.get("/analisis/avanzado")
 def analisis_en_vivo(dias: int = 60):
     datos = calcular_mercado(dias)
@@ -106,10 +107,7 @@ def analisis_en_vivo(dias: int = 60):
 @app.get("/historial")
 def consultar_historial():
     db = SessionLocal()
-    # Traemos los últimos 20 registros
     registros_bd = db.query(ReporteMercado).order_by(ReporteMercado.fecha_hora.desc()).limit(20).all()
-    
-    # LA SOLUCIÓN: Traducimos los objetos complejos a texto simple que el navegador entienda
     historial_limpio = []
     for r in registros_bd:
         historial_limpio.append({
@@ -122,6 +120,20 @@ def consultar_historial():
             "rsi": r.rsi,
             "beta_sp500": r.beta_sp500
         })
-        
     db.close()
     return {"total_registros_mostrados": len(historial_limpio), "historial": historial_limpio}
+
+# 6. RUTA NUEVA PARA DESCARGAR EL CSV
+@app.get("/exportar")
+def exportar_datos():
+    """Genera y descarga un archivo CSV con todo el historial de la base de datos."""
+    # Pandas lee SQLite directamente
+    query = "SELECT * FROM reportes_mercado"
+    df = pd.read_sql(query, engine)
+    
+    # Guardamos el DataFrame como un archivo CSV físico
+    nombre_archivo = "historial_mercado.csv"
+    df.to_csv(nombre_archivo, index=False)
+    
+    # FastApi envía el archivo como descarga al navegador
+    return FileResponse(nombre_archivo, media_type="text/csv", filename="reporte_fintech.csv")
