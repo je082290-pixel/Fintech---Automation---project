@@ -1,40 +1,23 @@
-# 🚀 Fintech Open Banking API & Task Automation
+# 📈 Fintech Open Banking API & Task Automation
 
-## 📖 Visión General del Proyecto
-Este proyecto simula el backend de una plataforma Fintech. Integra sistemas bancarios mediante estándares de Open Banking, automatiza la conciliación de transacciones y gestiona los datos de manera robusta. Está diseñado con una arquitectura orientada a microservicios, priorizando la escalabilidad y el procesamiento asíncrono.
+Una API financiera construida con FastAPI que automatiza la extracción, análisis cuantitativo y almacenamiento persistente de datos de mercado (Ecopetrol, TRM, Petróleo Brent y S&P 500).
 
-## 🎯 Caso de Uso de Negocio (Business Case)
-En el ecosistema financiero, la velocidad y confiabilidad son críticas. Esta API permite:
-* Consultar saldos y transacciones en tiempo real.
-* Encolar procesos pesados (ej. validación de fraude o reportes masivos) en segundo plano para no bloquear la experiencia del usuario.
-* Garantizar la integridad de los datos financieros utilizando bases de datos relacionales.
+##  Características Principales
 
-## 🛠️ Tech Stack & Arquitectura
-* **Backend Framework:** FastAPI (Python 3) - *Elegido por su alto rendimiento y validación de datos con Pydantic.*
-* **Procesamiento Asíncrono:** Celery - *Para automatización de tareas y jobs programados.*
-* **Database & ORM:** PostgreSQL / MySQL + SQLAlchemy - *Gestión segura de esquemas relacionales financieros.*
-* **Infraestructura:** Docker (Containerización para despliegues consistentes).
+Motor Cuantitativo en Vivo: Calcula retornos diarios, volatilidad anualizada, RSI (14 días) y Beta vs S&P 500 en tiempo real.
+Automatización de Tareas (Cron Jobs):** Utiliza `APScheduler` para ejecutar análisis de mercado en segundo plano de forma autónoma.
+Persistencia de Datos:** Integra `SQLAlchemy` y `SQLite` para almacenar un registro histórico permanente de las métricas generadas por el robot.
+Extracción de Datos:** Conexión directa con Yahoo Finance (`yfinance`) para obtener la cotización de los activos.
 
-## ⚙️ Estructura del Proyecto
-```bash
-/app 
-  ├── main.py        # Punto de entrada de la aplicación FastAPI
-  ├── endpoints.py   # Rutas y controladores de la API
-  ├── models.py      # Modelos de base de datos SQLAlchemy
-  ├── tasks.py       # Tareas asíncronas de Celery
-/tests               # Pruebas unitarias
-requirements.txt
+##  Tecnologías Utilizadas
 
-Por qué este Proyecto es Relevante para Reclutadores Fintech
+* Framework Web: FastAPI, Uvicorn
+* Data Science & Math: Pandas, NumPy, yfinance
+* Automatización: APScheduler
+* Base de Datos: SQLite, SQLAlchemy
 
-Demuestra habilidades en integración de sistemas bancarios y APIs financieras.
+##  Instalación y Uso Local
 
-Muestra experiencia en automatización de procesos críticos para la industria financiera.
-
-Evidencia conocimiento en tecnologías modernas y escalables usadas en fintech.
-
-Presenta un proyecto con estructura profesional y documentación clara.
-
-Contacto
-
-Para más información, contáctame a través de mi perfil de GitHub o LinkedIn.
+1. Clonar el repositorio:
+   ```bash
+   git clone [ https://github.com/juan-espana/fintech-open-banking-api-task-automation.git
